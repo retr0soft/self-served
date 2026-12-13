@@ -34,3 +34,8 @@ full [privacy policy](privacy-policy.md).
 
 Self Served is an unofficial app. It requires your own Mealie server and is not affiliated with the
 Mealie project.
+
+
+## Guides
+
+- [Is there a Mealie app for Android?](https://retr0soft.github.io/self-served/mealie-android-app)
