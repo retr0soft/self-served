@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Mealie has no official Android app. Self Served is a free, no-ads, no-tracking native Android app for Mealie, Tandoor, or recipes stored entirely on your phone." />
+<link rel="icon" type="image/png" href="assets/801adea04154.png" />
+<link rel="preload" as="image" href="assets/1550c69d45bb.jpg" />
+<title>Is there a Mealie app for Android? — Self Served</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fdf6ea;
+    --bg-soft:#f7ead3;
+    --surface:#fffdf8;
+    --surface-2:#fff7e8;
+    --ink:#1c150e;
+    --ink-2:#463a2c;
+    --muted:#6f5f4c;
+    --line:#e7d6ba;
+    --line-strong:#d9c29c;
+    --accent:#e8590c;
+    --accent-ink:#b84304;
+    --accent-soft:#fde8d7;
+    --cta-bg:#1c150e;
+    --cta-ink:#fdf6ea;
+    --cta-muted:#d8c6ab;
+    --good:#2b7a3d;
+    --shadow:0 18px 44px rgba(90,52,10,.13), 0 3px 10px rgba(90,52,10,.08);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17120d;
+      --bg-soft:#211910;
+      --surface:#221a12;
+      --surface-2:#2a2015;
+      --ink:#f6ecdc;
+      --ink-2:#e6d7bf;
+      --muted:#c2ad8f;
+      --line:#3d2f1e;
+      --line-strong:#54402a;
+      --accent:#f0762a;
+      --accent-ink:#ffa26b;
+      --accent-soft:#3a2413;
+      --cta-bg:#f0762a;
+      --cta-ink:#1c1208;
+      --cta-muted:#4a2a12;
+      --good:#7fce8f;
+      --shadow:0 18px 44px rgba(0,0,0,.45), 0 3px 10px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important; animation:none !important}
+  }
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 480px at 85% -120px, var(--accent-soft), transparent 65%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  ::selection{background:var(--accent); color:#fff}
+  a{color:var(--accent-ink); text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:6px}
+  .skip{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0}
+  .skip:focus{position:fixed; top:0; left:0; width:auto; height:auto; margin:0; padding:.7rem 1.1rem; overflow:visible; clip-path:none; white-space:normal; background:var(--ink); color:var(--bg); z-index:50; border-radius:0 0 10px 0; font-weight:700}
+
+  /* ---------- draft banner ---------- */
+  .draft-banner{
+    background:#1c150e; color:#ffd9a8;
+    font-size:.82rem; font-weight:600; letter-spacing:.01em;
+    text-align:center; padding:.55rem 1rem;
+    display:flex; align-items:center; justify-content:center; gap:.55rem; flex-wrap:wrap;
+  }
+  .draft-banner .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+  .draft-banner strong{color:#fff; text-transform:uppercase; letter-spacing:.09em; font-size:.74rem}
+
+  .wrap{max-width:980px; margin:0 auto; padding:0 1.35rem}
+
+  /* ---------- header ---------- */
+  header.site{padding:1.6rem 0 .4rem}
+  .header-row{display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:.8rem; text-decoration:none; color:var(--ink); min-height:44px}
+  .brand-mark{
+    width:46px;height:46px;border-radius:13px;flex:none;
+    display:block;object-fit:cover;
+    border:1px solid var(--line-strong);
+    box-shadow:0 8px 18px rgba(90,52,10,.18);
+  }
+  .brand-name{font-weight:800; font-size:1.28rem; letter-spacing:-.02em; line-height:1.1}
+  .brand-sub{font-size:.82rem; color:var(--muted); font-weight:500; line-height:1.25}
+  .pills{display:flex; gap:.45rem; flex-wrap:wrap; list-style:none; margin:0; padding:0}
+  .pills li{
+    font-size:.8rem; font-weight:700; padding:.34rem .75rem; border-radius:999px;
+    border:1.5px solid var(--line-strong); color:var(--ink-2); background:var(--surface);
+    display:inline-flex; align-items:center; gap:.4rem;
+  }
+  .pills li::before{content:""; width:7px;height:7px;border-radius:50%;background:var(--good)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:2.6rem 0 1.2rem}
+  .kicker{font-size:.82rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 1rem}
+  h1{
+    font-size:clamp(2.5rem, 6.4vw, 4.3rem);
+    line-height:1.04; letter-spacing:-.03em; font-weight:800;
+    margin:0 0 1.2rem; max-width:15ch; text-wrap:balance;
+  }
+  h1 .hl{color:var(--accent-ink); position:relative; white-space:nowrap}
+  .lede{
+    font-family:"Newsreader", Georgia, serif; font-style:italic; font-weight:500;
+    font-size:clamp(1.35rem, 3.2vw, 1.75rem); line-height:1.35;
+    color:var(--ink-2); margin:0 0 2rem; max-width:34ch; text-wrap:balance;
+  }
+  .short-answer{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-left:6px solid var(--accent);
+    border-radius:0 var(--radius) var(--radius) 0;
+    padding:1.35rem 1.5rem;
+    box-shadow:var(--shadow);
+    max-width:760px;
+  }
+  .short-answer .label{font-size:.78rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 .45rem}
+  .short-answer p{margin:0; color:var(--ink-2)}
+  .short-answer p + p{margin-top:.7rem}
+  .short-answer strong{color:var(--ink)}
+
+  /* ---------- sections ---------- */
+  section{padding:2.4rem 0 .6rem}
+  h2{font-size:clamp(1.7rem, 4vw, 2.3rem); letter-spacing:-.025em; line-height:1.12; margin:0 0 .9rem; font-weight:800; text-wrap:balance}
+  h3{font-size:1.12rem; letter-spacing:-.01em; margin:0 0 .4rem; font-weight:700}
+  .section-lede{color:var(--ink-2); max-width:68ch; margin:0 0 1.4rem}
+  .section-lede strong{color:var(--ink)}
+  p{max-width:68ch}
+
+  .limits{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.4rem}
+  .limit{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.25rem 1.3rem;
+  }
+  .limit .num{
+    font-family:"Newsreader",Georgia,serif; font-style:italic; font-size:1.5rem;
+    color:var(--accent-ink); line-height:1; display:block; margin-bottom:.6rem;
+  }
+  .limit p{margin:0; font-size:.95rem; color:var(--muted)}
+  .limit p strong{color:var(--ink)}
+
+  /* ---------- phone + native ---------- */
+  .native-grid{display:grid; grid-template-columns:1fr 340px; gap:3rem; align-items:start; margin-top:.6rem}
+  .disclosure{
+    display:flex; gap:.85rem; background:var(--surface-2);
+    border:1px dashed var(--line-strong); border-radius:var(--radius);
+    padding:1.1rem 1.25rem; margin:1.3rem 0;
+  }
+  .disclosure svg{flex:none; margin-top:.2rem}
+  .disclosure p{margin:0; font-size:.96rem; color:var(--ink-2)}
+  .ticks{list-style:none; margin:1.2rem 0 0; padding:0; display:grid; gap:.65rem}
+  .ticks li{display:flex; gap:.7rem; align-items:flex-start; color:var(--ink-2)}
+  .ticks li svg{flex:none; margin-top:.32rem}
+  .ticks strong{color:var(--ink)}
+
+  .phone-col{position:sticky; top:1.4rem; margin:0}
+  .phone{
+    width:min(320px,100%); margin:0 auto;
+    background:#14100b; border-radius:44px; padding:11px;
+    box-shadow:var(--shadow), inset 0 0 0 2px #33291c;
+  }
+  .phone-screen{
+    border-radius:34px; overflow:hidden; line-height:0;
+  }
+  .phone-screen img{width:100%; height:auto; display:block}
+  .phone-caption{
+    text-align:center; font-size:.85rem; color:var(--muted);
+    margin:.8rem auto 0; max-width:34ch; line-height:1.5;
+  }
+  .theme-toggle{
+    display:flex; justify-content:center; gap:.3rem;
+    width:fit-content; margin:1.1rem auto 0; padding:.3rem;
+    background:var(--surface); border:1px solid var(--line-strong); border-radius:999px;
+  }
+  .theme-toggle button{
+    appearance:none; border:0; background:transparent; cursor:pointer;
+    font:inherit; font-size:.88rem; font-weight:700; color:var(--muted);
+    padding:.5rem 1.15rem; min-height:44px; border-radius:999px;
+    transition:background .15s ease, color .15s ease;
+  }
+  .theme-toggle button:hover{color:var(--ink)}
+  .theme-toggle button[aria-pressed="true"]{background:var(--accent-soft); color:var(--accent-ink)}
+
+  /* ---------- feature cards ---------- */
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.4rem}
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.4rem 1.35rem; display:flex; flex-direction:column; gap:.55rem;
+    transition:transform .18s ease, border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-3px); border-color:var(--line-strong)}
+  .card .icon{
+    width:44px;height:44px;border-radius:12px;background:var(--accent-soft);
+    display:grid;place-items:center; margin-bottom:.35rem;
+  }
+  .card p{margin:0; font-size:.95rem; color:var(--muted)}
+  .card p strong{color:var(--ink-2)}
+  .card .tag{
+    align-self:flex-start; margin-top:auto; padding-top:.6rem;
+    font-size:.74rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink);
+  }
+
+  /* ---------- modes band ---------- */
+  .modes{
+    margin-top:2.2rem; background:var(--surface-2); border:1px solid var(--line);
+    border-radius:calc(var(--radius) + 6px); padding:1.7rem 1.7rem 1.4rem;
+  }
+  .modes h3{font-size:1.3rem; letter-spacing:-.02em}
+  .modes > p{color:var(--ink-2); margin:.4rem 0 1.3rem}
+  .mode-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem}
+  .mode{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.15rem 1.2rem;
+  }
+  .mode .m-name{font-weight:800; display:flex; align-items:center; gap:.5rem; margin-bottom:.35rem}
+  .mode .m-name::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+  .mode p{margin:0;font-size:.92rem;color:var(--muted)}
+
+  /* ---------- comparison ---------- */
+  .table-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:calc(var(--radius) + 6px);
+    overflow:hidden; margin-top:1.4rem; box-shadow:var(--shadow);
+  }
+  table{width:100%; border-collapse:collapse; table-layout:fixed; font-size:.96rem}
+  caption{text-align:left; padding:1.15rem 1.4rem .4rem; font-weight:700; color:var(--ink-2)}
+  th,td{padding:.95rem 1.15rem; text-align:left; vertical-align:top; overflow-wrap:break-word}
+  thead th{font-size:1.02rem; letter-spacing:-.01em; border-bottom:2px solid var(--line)}
+  thead th .sub{display:block; font-size:.8rem; font-weight:500; color:var(--muted); margin-top:.15rem}
+  thead th.col-app{color:var(--accent-ink)}
+  tbody th{font-weight:700; color:var(--ink-2); width:24%}
+  tbody tr + tr th, tbody tr + tr td{border-top:1px solid var(--line)}
+  td{color:var(--muted)}
+  td strong{color:var(--ink)}
+  .yes{color:var(--good); font-weight:800}
+  .no{color:var(--accent-ink); font-weight:800}
+  col.c1{width:24%} col.c2{width:38%} col.c3{width:38%}
+
+  /* ---------- which ---------- */
+  .which{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.4rem}
+  .which .panel{border-radius:calc(var(--radius) + 6px); padding:1.6rem 1.6rem 1.4rem; border:1px solid var(--line)}
+  .panel-web{background:var(--surface)}
+  .panel-app{background:var(--accent-soft); border-color:var(--line-strong)}
+  .panel .p-label{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .6rem}
+  .panel-web .p-label{color:var(--muted)}
+  .panel-app .p-label{color:var(--accent-ink)}
+  .panel h3{font-size:1.35rem;letter-spacing:-.02em;margin-bottom:.55rem}
+  .panel p{margin:0;color:var(--ink-2);font-size:.98rem}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    margin-top:2.6rem; background:var(--cta-bg); color:var(--cta-ink);
+    border-radius:26px; padding:2.6rem 2.4rem;
+    display:grid; grid-template-columns:1.35fr auto; gap:2rem; align-items:center;
+  }
+  .cta h2{color:var(--cta-ink); margin-bottom:.6rem}
+  .cta p{color:var(--cta-muted); margin:0; max-width:52ch}
+  .cta .cta-note{font-size:.86rem; margin-top:.9rem}
+  .play-btn{
+    display:inline-flex; align-items:center; gap:.85rem;
+    background:#c2410c; color:#fff; text-decoration:none;
+    font-weight:800; font-size:1.05rem; letter-spacing:-.01em;
+    padding:1rem 1.5rem; border-radius:16px; min-height:60px;
+    box-shadow:0 12px 26px rgba(194,65,12,.4);
+    transition:transform .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  @media (prefers-color-scheme: dark){
+    .play-btn{background:#1c1208; color:#fdf6ea; box-shadow:0 12px 26px rgba(0,0,0,.35)}
+  }
+  .play-btn:hover{transform:translateY(-2px); text-decoration:none}
+  .play-btn small{display:block; font-size:.72rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; opacity:.85}
+
+  /* ---------- FAQ ---------- */
+  .faq{margin-top:1.3rem; display:grid; gap:.7rem}
+  details{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:0 1.35rem;
+  }
+  details[open]{border-color:var(--line-strong)}
+  summary{
+    cursor:pointer; font-weight:700; font-size:1.02rem; letter-spacing:-.01em;
+    padding:1.05rem 2rem 1.05rem 0; position:relative; list-style:none; min-height:44px;
+    display:flex; align-items:center;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+"; position:absolute; right:.15rem; top:50%; transform:translateY(-50%);
+    width:30px;height:30px;border-radius:50%; background:var(--accent-soft); color:var(--accent-ink);
+    display:grid; place-items:center; font-size:1.25rem; font-weight:600; line-height:1;
+  }
+  details[open] summary::after{content:"–"}
+  details .answer{padding:0 0 1.2rem; color:var(--ink-2); max-width:68ch}
+  details .answer p{margin:0}
+  details .answer p + p{margin-top:.65rem}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:3.2rem; border-top:1px solid var(--line); padding:1.8rem 0 2.6rem}
+  .footer-row{display:flex; justify-content:space-between; gap:2rem; flex-wrap:wrap; align-items:flex-start}
+  .footer-row > div{flex:1 1 300px}
+  footer p{font-size:.88rem; color:var(--muted); margin:0; max-width:62ch}
+  footer p + p{margin-top:.5rem}
+  .footer-brand{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--ink)}
+  .footer-brand .brand-mark{width:32px;height:32px;border-radius:9px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .native-grid{grid-template-columns:1fr; gap:2rem}
+    .phone-col{position:static}
+    .cards{grid-template-columns:1fr 1fr}
+    .limits{grid-template-columns:1fr}
+    .mode-grid{grid-template-columns:1fr}
+    .which{grid-template-columns:1fr}
+    .cta{grid-template-columns:1fr; padding:2rem 1.6rem}
+    .play-btn{justify-content:center; width:100%}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .wrap{padding:0 1.1rem}
+    .hero{padding-top:1.9rem}
+    .cards{grid-template-columns:1fr}
+    .header-row{align-items:flex-start; flex-direction:column}
+    th,td{padding:.8rem .75rem; font-size:.88rem}
+    caption{padding:1rem .9rem .3rem}
+    .short-answer{padding:1.15rem 1.2rem}
+    .modes{padding:1.35rem 1.2rem 1.1rem}
+    .draft-banner{font-size:.78rem}
+    .draft-banner .dot{display:none}
+  }
+  @media print{
+    .draft-banner,.play-btn{display:none}
+    body{background:#fff}
+    .card,.limit,.table-card{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+
+<div class="wrap">
+  <header class="site">
+    <div class="header-row">
+      <a class="brand" href="#" aria-label="Self Served — home">
+        <img class="brand-mark" src="assets/801adea04154.png" width="240" height="240" alt="" />
+        <span>
+          <span class="brand-name">Self Served</span><br />
+          <span class="brand-sub">for Mealie, Tandoor &amp; your phone</span>
+        </span>
+      </a>
+      <ul class="pills" aria-label="App highlights">
+        <li>Free</li>
+        <li>No ads</li>
+        <li>No tracking</li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <p class="kicker">Guide · Android · Self-hosted recipes</p>
+      <h1>Is there a Mealie app for <span class="hl">Android?</span></h1>
+      <p class="lede">Mealie has no official Android app — but you don&rsquo;t have to cook from a browser tab.</p>
+
+      <div class="short-answer">
+        <p class="label">Short answer</p>
+        <p><strong>Mealie itself doesn&rsquo;t have an official Android app.</strong> Mealie is a self-hosted recipe manager — you run the server, and you use it through your web browser. On a phone that means opening your Mealie address in Chrome, or installing the web app (PWA) to your home screen.</p>
+        <p>That works. But if you cook from Mealie every week, there&rsquo;s now a proper native option: <strong>Self Served</strong>, a free Android app built for exactly that.</p>
+      </div>
+    </div>
+
+    <section aria-labelledby="web-app-heading">
+      <h2 id="web-app-heading">Why the web app only goes so far</h2>
+      <p class="section-lede">The Mealie web app is the official interface and it&rsquo;s genuinely good — on a desktop. In a kitchen, on a phone, with messy hands, its limits show up quickly:</p>
+      <div class="limits">
+        <div class="limit">
+          <span class="num" aria-hidden="true">01</span>
+          <h3>It needs your server</h3>
+          <p><strong>No connection, no recipes.</strong> If your server or Wi-Fi is having a moment mid-dinner, the web app can&rsquo;t help you. There&rsquo;s no proper offline access to your library.</p>
+        </div>
+        <div class="limit">
+          <span class="num" aria-hidden="true">02</span>
+          <h3>It isn&rsquo;t built for cooking</h3>
+          <p><strong>Keeping the screen awake</strong> while you cook, reading a step at arm&rsquo;s length, ticking off ingredients with floury fingers — none of that is what a browser tab was made for.</p>
+        </div>
+        <div class="limit">
+          <span class="num" aria-hidden="true">03</span>
+          <h3>It doesn&rsquo;t live on your phone</h3>
+          <p><strong>No home-screen widgets,</strong> no tonight&rsquo;s-dinner-at-a-glance, and shopping lists that depend on a signal in the middle of the supermarket.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="native-heading">
+      <div class="native-grid">
+        <div>
+          <h2 id="native-heading">The native option: Self Served</h2>
+          <div class="disclosure">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.2" stroke="#b84304" stroke-width="1.8"/>
+              <path d="M12 11v5" stroke="#b84304" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="7.8" r="1.3" fill="#b84304"/>
+            </svg>
+            <p><strong>Full disclosure:</strong> I built Self Served because I wanted a proper Android app for my own Mealie server. It&rsquo;s free, with no ads and no tracking, and it&rsquo;s on Google Play. What follows is what it adds over the web app — judge it on that.</p>
+          </div>
+          <p class="section-lede" style="margin-bottom:0">Your recipes sync to the phone, so they&rsquo;re there in the kitchen whether the server is or not. Cook Mode walks you through a recipe one big, readable step at a time — and now you don&rsquo;t even need to touch the screen.</p>
+          <ul class="ticks">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" stroke="#2b7a3d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span><strong>Hands-free Cook Mode</strong> — say &ldquo;next&rdquo; and it reads the next step aloud. Voice recognition runs on-device; no audio leaves your phone.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" stroke="#2b7a3d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span><strong>Your data stays yours</strong> — Self Served talks to your server, not anyone else&rsquo;s cloud. No account to create, nothing to subscribe to.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" stroke="#2b7a3d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span><strong>Kitchen maths done properly</strong> — double a recipe and get &ldquo;1&frac12; tsp&rdquo;, not &ldquo;1.5 tsp&rdquo; or worse.</span>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="phone-col">
+          <div class="phone">
+            <div class="phone-screen">
+              <img id="recipe-screenshot" src="assets/59961b4bc59b.jpg" width="1080" height="2170" alt="Self Served recipe screen in the dark theme for Creamy Pepper Chicken and Rice, marked Saved offline, with a peach Start cooking button, Shopping list, Meal plan, Cookbook and Open in browser actions, and ingredients at single quantities" />
+            </div>
+          </div>
+          <div class="theme-toggle" role="group" aria-label="Screenshot theme">
+            <button type="button" data-theme="light" aria-pressed="false">Light</button>
+            <button type="button" data-theme="dark" aria-pressed="true">Dark</button>
+          </div>
+          <figcaption class="phone-caption">A recipe in Self Served — saved offline, ready to cook. Light and dark themes included.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="features-heading">
+      <h2 id="features-heading">What it adds over the web app</h2>
+      <p class="section-lede">Everything below works against your own server — or, if you don&rsquo;t run one, entirely on the phone.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3.5 4 7v5c0 4.6 3.3 7.7 8 8.5 4.7-.8 8-3.9 8-8.5V7l-8-3.5Z" stroke="#b84304" stroke-width="1.9" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="#b84304" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Works offline</h3>
+          <p><strong>Offline library sync</strong> — your recipes live on your phone, so they work in the kitchen even if your server or Wi-Fi is having a moment.</p>
+          <span class="tag">No signal needed</span>
+        </article>
+
+        <article class="card">
+          <span class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="9" y="2.8" width="6" height="11.5" rx="3" stroke="#b84304" stroke-width="1.9"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" stroke="#b84304" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Hands-free Cook Mode</h3>
+          <p>Step-by-step cooking with timers, designed to be read at arm&rsquo;s length. <strong>On-device voice commands</strong> (&ldquo;next&rdquo;, &ldquo;back&rdquo;, &ldquo;start timer&rdquo;) and <strong>steps read aloud</strong> — no audio ever leaves the phone.</p>
+          <span class="tag">New in 0.2.0</span>
+        </article>
+
+        <article class="card">
+          <span class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7V4.5Z" stroke="#b84304" stroke-width="1.9" stroke-linejoin="round"/><path d="M5 18.5A1.5 1.5 0 0 1 6.5 17H19v4H6.5A1.5 1.5 0 0 1 5 19.5v-1Z" stroke="#b84304" stroke-width="1.9" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Cookbooks &amp; meal plan</h3>
+          <p>Organise recipes into <strong>cookbooks</strong>, set the <strong>weekly meal plan</strong>, and ask <strong>&ldquo;what can I make?&rdquo;</strong> with what&rsquo;s already in the house.</p>
+          <span class="tag">Plan the week</span>
+        </article>
+
+        <article class="card">
+          <span class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3.5 5h2l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.3L20.5 8H6" stroke="#b84304" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.6" r="1.3" fill="#b84304"/><circle cx="17.5" cy="20.6" r="1.3" fill="#b84304"/></svg>
+          </span>
+          <h3>Shopping by aisle</h3>
+          <p><strong>Shopping lists grouped by aisle</strong> with offline check-off in the shop, <strong>tick-off ingredients</strong> as you use them, and servings scaling with proper <strong>kitchen fractions</strong>.</p>
+          <span class="tag">Shop &amp; cook</span>
+        </article>
+
+        <article class="card">
+          <span class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5 19.5 9.5 9 20H4v-5L14.5 4.5Z" stroke="#b84304" stroke-width="1.9" stroke-linejoin="round"/><path d="m12.5 6.5 5 5" stroke="#b84304" stroke-width="1.9"/></svg>
+          </span>
+          <h3>Recipe editor &amp; import</h3>
+          <p>Add recipes by <strong>pasting a link</strong> or sharing to the app, edit them properly on the phone, and import existing collections instead of starting again.</p>
+          <span class="tag">Bring your recipes</span>
+        </article>
+
+        <article class="card">
+          <span class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="6.5" rx="2" stroke="#b84304" stroke-width="1.9"/><rect x="3.5" y="13" width="17" height="6.5" rx="2" stroke="#b84304" stroke-width="1.9"/><circle cx="7" cy="7.75" r="1.2" fill="#b84304"/><circle cx="7" cy="16.25" r="1.2" fill="#b84304"/></svg>
+          </span>
+          <h3>Built for self-hosters</h3>
+          <p><strong>Multiple servers</strong> with a home-network address and public fallback, <strong>Cloudflare Access and Authelia</strong> headers, <strong>self-signed certificates</strong>, and home-screen <strong>widgets</strong> for tonight&rsquo;s dinner at a glance.</p>
+          <span class="tag">Your setup, supported</span>
+        </article>
+      </div>
+
+      <div class="modes">
+        <h3>Not just Mealie, either</h3>
+        <p>Self Served started life as a Mealie client, but it now works three ways — pick whichever matches how you already keep recipes:</p>
+        <div class="mode-grid">
+          <div class="mode">
+            <p class="m-name">Mealie server</p>
+            <p>Connect to your own Mealie instance. Full library, Cook Mode, meal plan and shopping, synced for offline use.</p>
+          </div>
+          <div class="mode">
+            <p class="m-name">Tandoor server</p>
+            <p>Running Tandoor instead? Sign in with a token and get the same library, Cook Mode, meal plan and shopping.</p>
+          </div>
+          <div class="mode">
+            <p class="m-name">No server at all</p>
+            <p>Keep recipes entirely on your phone, with import and export — and migrate up to a server later if you set one up.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Web app vs. native app, honestly</h2>
+      <p class="section-lede">The web app wins on one thing that matters: it&rsquo;s official. Here&rsquo;s the rest of the picture.</p>
+      <div class="table-card">
+        <table>
+          <caption>Mealie web app (PWA) compared with Self Served on Android</caption>
+          <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sub">&nbsp;</span></th>
+              <th scope="col">Mealie web app<span class="sub">Browser or installed PWA</span></th>
+              <th scope="col" class="col-app">Self Served<span class="sub">Native Android app</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Official</th>
+              <td><span class="yes">Yes</span> — it <em>is</em> Mealie&rsquo;s own interface</td>
+              <td><span class="no">No</span> — unofficial, built by a Mealie user</td>
+            </tr>
+            <tr>
+              <th scope="row">Offline</th>
+              <td>Needs a connection to your server</td>
+              <td><strong>Full library synced</strong> to the phone</td>
+            </tr>
+            <tr>
+              <th scope="row">Cooking</th>
+              <td>Read the recipe in a browser tab</td>
+              <td><strong>Cook Mode</strong> with timers, voice commands and steps read aloud</td>
+            </tr>
+            <tr>
+              <th scope="row">Shopping</th>
+              <td>Lists in the browser, signal permitting</td>
+              <td><strong>Grouped by aisle</strong>, tick off offline in the shop</td>
+            </tr>
+            <tr>
+              <th scope="row">Widgets</th>
+              <td>None</td>
+              <td><strong>Home-screen widgets</strong> — tonight&rsquo;s dinner at a glance</td>
+            </tr>
+            <tr>
+              <th scope="row">Cost</th>
+              <td>Free — it comes with your server</td>
+              <td><strong>Free</strong>, no ads, no tracking, nothing to subscribe to</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="which-heading">
+      <h2 id="which-heading">Which should you use?</h2>
+      <div class="which">
+        <div class="panel panel-web">
+          <p class="p-label">Stick with the web app if…</p>
+          <h3>You browse occasionally</h3>
+          <p>If you only look up recipes now and then and always have a connection, the Mealie web app is perfectly fine — it&rsquo;s the official interface and it costs nothing. No need to install anything.</p>
+        </div>
+        <div class="panel panel-app">
+          <p class="p-label">Try Self Served if…</p>
+          <h3>You actually cook from it</h3>
+          <p>If you cook from Mealie every week, shop from its lists, or want your recipes available offline with your hands covered in flour, a native app earns its place on your home screen.</p>
+        </div>
+      </div>
+
+      <div class="cta">
+        <div>
+          <h2>Self Served: Mealie &amp; Tandoor is free on Google Play</h2>
+          <p>No ads, no tracking, no account. Connect it to your Mealie or Tandoor server — or keep everything on your phone — and cook.</p>
+          <p class="cta-note">Android · Free · Your server, your data</p>
+        </div>
+        <a class="play-btn" href="https://play.google.com/store/apps/details?id=io.github.retr0soft.selfserved" target="_blank" rel="noopener">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 3.8v16.4c0 .8.9 1.3 1.6.9l8.2-7.4c.5-.4.5-1.1 0-1.5L6.6 2.9C5.9 2.5 5 3 5 3.8Z" fill="currentColor"/>
+            <path d="m15.6 10.2 3.5-2c.8-.5.8-1.6 0-2.1L6.6 2.9l9 7.3Z" fill="currentColor" opacity=".55"/>
+            <path d="m15.6 13.8-9 7.3 12.5-3.2c.8-.5.8-1.6 0-2.1l-3.5-2Z" fill="currentColor" opacity=".35"/>
+          </svg>
+          <span><small>Get it on</small>Google Play</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Common questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Do I need a Mealie server to use Self Served?</summary>
+          <div class="answer">
+            <p>No. You can connect it to a Mealie server or a Tandoor server if you run one — but you can also use it entirely on your phone, with recipes stored locally and import/export if you want to move them later.</p>
+            <p>If you do set up a server down the line, your on-phone recipes can migrate up to it.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Is Self Served affiliated with Mealie?</summary>
+          <div class="answer">
+            <p>No. Self Served is an unofficial, independent app. It isn&rsquo;t made by, endorsed by, or affiliated with the Mealie or Tandoor projects — it just talks to your server the same way the web app does.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What data does it collect?</summary>
+          <div class="answer">
+            <p>None. There are no ads, no tracking and no analytics, and no account to create. Self Served talks to your server — or stays on your phone — and nowhere else.</p>
+            <p>Hands-free voice commands use Android&rsquo;s on-device speech recognition, so no audio leaves your phone. If on-device recognition isn&rsquo;t available on your device, the feature simply won&rsquo;t offer itself rather than falling back to the cloud.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Does it work away from home?</summary>
+          <div class="answer">
+            <p>Yes. You can give it a fast home-network address plus a public fallback, so it works quickly at home and still connects when you&rsquo;re away. Cloudflare Access and Authelia headers and self-signed certificates are supported for locked-down setups.</p>
+            <p>And because your library syncs to the phone, your recipes are available offline wherever you are.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <div>
+        <p class="footer-brand">
+          <img class="brand-mark" src="assets/801adea04154.png" width="240" height="240" alt="" />
+          Self Served
+        </p>
+        <p style="margin-top:.6rem">Free, no ads, no tracking — a native Android app for Mealie, Tandoor, or recipes kept entirely on your phone.</p>
+      </div>
+      <div>
+        <p><strong>Unofficial.</strong> Self Served is not affiliated with, endorsed by, or sponsored by the Mealie or Tandoor projects. Mealie and Tandoor are trademarks of their respective owners.</p>
+        <p>Written by the app&rsquo;s developer — the disclosure above stands. If the web app does everything you need, keep using it.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var img = document.getElementById('recipe-screenshot');
+  var buttons = document.querySelectorAll('.theme-toggle button');
+  var shots = {
+    light: {
+      src: 'assets/1550c69d45bb.jpg',
+      alt: 'Self Served recipe screen in the light theme for Creamy Pepper Chicken and Rice, marked Saved offline, with a Start cooking button, Shopping list, Meal plan, Cookbook and Open in browser actions, and ingredients scaled to double quantities'
+    },
+    dark: {
+      src: 'assets/59961b4bc59b.jpg',
+      alt: 'Self Served recipe screen in the dark theme for Creamy Pepper Chicken and Rice, marked Saved offline, with a peach Start cooking button, Shopping list, Meal plan, Cookbook and Open in browser actions, and ingredients at single quantities'
+    }
+  };
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var shot = shots[button.getAttribute('data-theme')];
+      if (!shot) return;
+      img.src = shot.src;
+      img.alt = shot.alt;
+      buttons.forEach(function (other) {
+        other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
